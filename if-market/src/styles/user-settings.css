@@ -76,6 +76,18 @@
   box-shadow: 0 4px 0 rgba(0,0,0,0.20);
 }
 
+.admin-badge {
+    background: #dc3545; /* vermelho */
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 8px;
+    margin-left: 10px;
+    text-transform: uppercase;
+}
+
+
 .save-btn:hover {
   background: #0a6e22;
 }

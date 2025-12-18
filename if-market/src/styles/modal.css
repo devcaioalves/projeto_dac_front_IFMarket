@@ -1,0 +1,113 @@
+/* Fundo escurecido */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+/* Card centralizado */
+.modal-card {
+    background: #ffffff;
+    padding: 30px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    animation: pop 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Animação de entrada */
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Título */
+.modal-card h2 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Select e input */
+.modal-card select,
+.modal-card input,
+.modal-card textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    resize: none;
+}
+
+/* Área de botões */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* Botões */
+.modal-actions button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease;
+}
+
+/* Botão confirmar */
+.modal-actions button:first-child {
+    background: #0d6efd;
+    color: white;
+}
+.modal-actions button:first-child:hover {
+    background: #084cb3;
+}
+
+/* Botão cancelar */
+.modal-actions button:last-child {
+    background: #dc3545;
+    color: white;
+}
+.modal-actions button:last-child:hover {
+    background: #b12835;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+    .modal-card {
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+}
