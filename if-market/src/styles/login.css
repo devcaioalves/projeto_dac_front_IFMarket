@@ -25,8 +25,9 @@
 
 .logo-container {
   position: relative;
-  width: 350px;   
+  width: 350px;
   margin: 0 auto 1px;
+  margin-bottom: 30px;
 }
 
 .login-arco {
@@ -65,6 +66,10 @@
   position: relative; 
 }
 
+.input-group a {
+    cursor: pointer;
+}
+
 .input-group label {
   font-size: 14px;
   margin-bottom: 6px;
@@ -77,7 +82,7 @@
 }
 
 .input-group input {
-  width: 100%;
+  width: 85%;
   padding: 12px 40px 12px 12px; 
   font-size: 14px;
   border-radius: 20px;
@@ -133,6 +138,22 @@
   box-shadow: 0 4px 0 rgba(0,0,0,0.20);
   display: inline-block; 
   text-align: center;
+}
+
+.btn-mini-center {
+    width: 45%;
+    padding: 10px 18px;
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 10px 150px;
+    transition: background 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.20);
+    display: inline-block;
+    text-align: center;
 }
 
 .form-select {

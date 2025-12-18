@@ -1,116 +1,152 @@
-import { useState, useEffect } from "react";
-import Navbar from "../components/Navbar";
-import ProductCard from "../components/ProductCard";
-import CategoriesBar from "../components/CategoriesBar";
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+
+import Navbar from "../components/layout/Navbar";
+import ProductCard from "../components/product/ProductCard";
+import CategoriesBar from "../components/product/CategoriesBar";
+
+import { fetchItems, fetchUserItems } from "../services/itemService";
+import { useAuth } from "../context/AuthContext";
+
 import "../styles/home.css";
 
+const ITEMS_PER_PAGE = 12;
+
 export default function Home() {
-  const [produtos, setProdutos] = useState([]);
+    const { user } = useAuth();
 
-  const [paginaAtual, setPaginaAtual] = useState(1);
-  const itensPorPagina = 4;
+    const [products, setProducts] = useState([]);
+    const [myItems, setMyItems] = useState([]);
+    const [currentPage, setCurrentPage] = useState(0);
+    const [totalPages, setTotalPages] = useState(0);
+    const [selectedCategory, setSelectedCategory] = useState(null);
+    const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    const lista = [
-      {
-        id: 1,
-        titulo: "Notebook Dell",
-        descricao: "Note novo",
-        valor: 2200.0,
-        disponivelTroca: true,
-        categoria: "Eletrônicos",
-        localizacao: "São Paulo - SP",
-        fotos: "",
-      },
-      {
-        id: 2,
-        titulo: "Violão Yamaha",
-        descricao: "Violão seminovo",
-        valor: 650.99,
-        disponivelTroca: true,
-        categoria: "Instrumentos",
-        localizacao: "Campinas - SP",
-        fotos: "",
-      },
-      {
-        id: 3,
-        titulo: "Calculadora Científica",
-        descricao: "Casio original",
-        valor: 40.5,
-        disponivelTroca: false,
-        categoria: "Escolar",
-        localizacao: "Rio de Janeiro - RJ",
-        fotos: "",
-      },
-      {
-        id: 4,
-        titulo: "Camisa Ifpb2025",
-        descricao: "Não uso",
-        valor: 40.5,
-        disponivelTroca: true,
-        categoria: "Escolar",
-        localizacao: "Monteiro - PB",
-        fotos: "",
-      },
-      {
-        id: 5,
-        titulo: "Fone Havit",
-        descricao: "Na caixa sem uso",
-        valor: 240.5,
-        disponivelTroca: false,
-        categoria: "Eletrônicos",
-        localizacao: "Rio de Janeiro - RJ",
-        fotos: "",
-      },
-    ];
+    useEffect(() => {
+        if (!user) return;
 
-    setProdutos(lista);
-  }, []);
+        async function loadMyItems() {
+            try {
+                const page = await fetchUserItems(user.id);
 
-  const indiceInicial = (paginaAtual - 1) * itensPorPagina;
-  const indiceFinal = indiceInicial + itensPorPagina;
+                const formatted = page.content.map((item) => ({
+                    id: item.idItem,
+                    titulo: item.titulo,
+                    valor: item.valor,
+                    cidade: item.cidade,
+                    fotos: item.fotos || []
+                }));
 
-  const produtosPaginados = produtos.slice(indiceInicial, indiceFinal);
-  const totalPaginas = Math.ceil(produtos.length / itensPorPagina);
+                setMyItems(formatted);
+            } catch {
+                toast.error("Erro ao carregar seus itens");
+            }
+        }
 
-  return (
-    <>
-      <Navbar />
-      <CategoriesBar />
+        loadMyItems();
+    }, [user]);
 
-      <div className="products-container">
-        {produtosPaginados.map((p) => (
-          <ProductCard key={p.id} produto={p} />
-        ))}
-      </div>
+    useEffect(() => {
+        loadProducts();
+    }, [currentPage, selectedCategory]);
 
-      <div className="pagination-container">
-        <button
-          className="page-btn"
-          disabled={paginaAtual === 1}
-          onClick={() => setPaginaAtual(paginaAtual - 1)}
-        >
-          ◀
-        </button>
+    async function loadProducts() {
+        try {
+            setLoading(true);
 
-        {Array.from({ length: totalPaginas }, (_, i) => i + 1).map((num) => (
-          <button
-            key={num}
-            className={`page-number ${num === paginaAtual ? "active" : ""}`}
-            onClick={() => setPaginaAtual(num)}
-          >
-            {num}
-          </button>
-        ))}
+            const params = {
+                page: currentPage,
+                size: ITEMS_PER_PAGE,
+                sort: "titulo",
+                ...(selectedCategory && { categoriaId: selectedCategory })
+            };
 
-        <button
-          className="page-btn"
-          disabled={paginaAtual === totalPaginas}
-          onClick={() => setPaginaAtual(paginaAtual + 1)}
-        >
-          ▶
-        </button>
-      </div>
-    </>
-  );
+            const page = await fetchItems(params);
+
+            const formatted = page.content.map((item) => ({
+                id: item.idItem,
+                titulo: item.titulo,
+                descricao: item.descricao,
+                valor: item.valor,
+                disponivelTroca: item.disponivelTroca,
+                localizacao: item.cidade,
+                fotos: item.fotos || [],
+                usuarioId: item.usuarioId,
+                categoriaId: item.categoriaId
+            }));
+
+            setProducts(formatted);
+            setTotalPages(page.totalPages);
+        } catch {
+            toast.error("Erro ao carregar anúncios");
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    if (!user) {
+        return <p>Você precisa estar logado para acessar os anúncios.</p>;
+    }
+
+    return (
+        <>
+            <Navbar />
+
+            <CategoriesBar
+                onCategoriaSelecionada={(id) => {
+                    setSelectedCategory(id);
+                    setCurrentPage(0);
+                }}
+            />
+
+            <div className="products-container">
+                {loading ? (
+                    <p style={{ opacity: 0.6 }}>Carregando anúncios...</p>
+                ) : products.length === 0 ? (
+                    <p style={{ opacity: 0.6 }}>Nenhum anúncio encontrado</p>
+                ) : (
+                    products.map((product) => (
+                        <ProductCard
+                            key={product.id}
+                            produto={product}
+                            role={user.role}
+                            usuario={user}
+                            meusItens={myItems}
+                            onDeleteSuccess={loadProducts}
+                        />
+                    ))
+                )}
+            </div>
+
+            <div className="pagination-container">
+                <button
+                    className="page-btn"
+                    disabled={currentPage === 0}
+                    onClick={() => setCurrentPage((prev) => prev - 1)}
+                >
+                    ◀
+                </button>
+
+                {Array.from({ length: Math.max(totalPages, 1) }).map((_, index) => (
+                    <button
+                        key={index}
+                        className={`page-number ${
+                            index === currentPage ? "active" : ""
+                        }`}
+                        onClick={() => setCurrentPage(index)}
+                    >
+                        {index + 1}
+                    </button>
+                ))}
+
+                <button
+                    className="page-btn"
+                    disabled={currentPage >= totalPages - 1}
+                    onClick={() => setCurrentPage((prev) => prev + 1)}
+                >
+                    ▶
+                </button>
+            </div>
+        </>
+    );
 }

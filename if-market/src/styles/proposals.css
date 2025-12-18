@@ -53,6 +53,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
   transition: transform 0.3s ease;
 }
 .proposal-item:hover {
@@ -88,6 +89,19 @@
 }
 .deny-btn:hover {
   background: #a80000;
+}
+
+.delete-btn {
+    background: #616161;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.20);
+}
+.delete-btn:hover {
+    background: #303030;
 }
 
 .sent-pending {
