@@ -1,0 +1,144 @@
+.settings-container {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  background: #f5f5f5;
+}
+
+.settings-sidebar {
+  width: 250px;
+  padding: 20px;
+  background: white;
+  border-right: 2px solid #e1e1e1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.side-btn {
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: #ebebeb;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  text-align: left;
+  transition: 0.2s;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.20);
+}
+
+.side-btn.active {
+  background: #0d8a2a;
+  color: white;
+  font-weight: bold;
+}
+
+.settings-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.content-box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.proposal-item {
+  background: #f7f7f7;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+.proposal-item:hover {
+  transform: scale(1.01);
+}
+
+.proposal-info p {
+  margin: 4px 0;
+}
+
+.accept-btn {
+  background: #0d8a2a;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 8px;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.20);
+}
+.accept-btn:hover {
+  background: #0a6b21;
+}
+
+.deny-btn {
+  background: #cc0000;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.20);
+}
+.deny-btn:hover {
+  background: #a80000;
+}
+
+.delete-btn {
+    background: #616161;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.20);
+}
+.delete-btn:hover {
+    background: #303030;
+}
+
+.sent-pending {
+  background: #0d2c73;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+.sent-disabled {
+  background: #cccccc;
+  color: #555;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .settings-container {
+    flex-direction: column;
+  }
+
+  .settings-sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .side-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .proposal-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,117 @@
+:root{
+  --green-1: #0ea500;
+  --green-2: #198d32;
+  --blue-1: #0d2ea8;
+  --card-radius: 18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter, Arial, sans-serif}
+
+.nm-bg{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(to bottom, #1c8c2f 0%, #d5d5d5 70%);
+  padding: 20px;
+}
+
+.nm-container{
+  width:100%;
+  max-width:1100px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap: 30px;
+}
+
+.nm-card{
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  border-radius: var(--card-radius);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.nm-card.wide{
+  max-width:480px;
+}
+
+.nm-title{
+  text-align:left;
+  font-size:22px;
+  color:#183;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.nm-label{
+  font-size:13px;
+  color:#444;
+  margin-top:6px;
+  margin-bottom:6px;
+}
+
+.nm-input, .nm-select{
+  padding:12px 16px;
+  border-radius:30px;
+  border:1px solid #d0d0d0;
+  background:#efefef;
+  font-size:15px;
+  outline:none;
+}
+
+.nm-input:focus, .nm-select:focus{
+  box-shadow: 0 0 0 4px rgba(25,141,50,0.12);
+  border-color: var(--green-2);
+}
+
+.nm-pass-wrap{ position: relative; display:flex; align-items:center; }
+.nm-pass-wrap .nm-input{ padding-right:48px; width:100%; }
+.nm-eye{ position:absolute; right:12px; top:50%; transform:translateY(-50%); border:none; background:transparent; cursor:pointer; font-size:18px; }
+
+.nm-forgot{ font-size:12px; color:#1b73e8; text-decoration:none; align-self:flex-end; margin-top:6px }
+
+.nm-btn{
+  padding:12px 18px;
+  border-radius:30px;
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.nm-btn-green{ background: var(--green-1); color:#fff; box-shadow: 0 4px 0 rgba(0,0,0,0.08); }
+.nm-btn-blue{ background: var(--blue-1); color:#fff; }
+
+.nm-or{ text-align:center; font-weight:600; color:#333; margin-top:8px }
+
+.nm-logo-bottom img{ width:160px; }
+
+.nm-navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 28px;
+  background: linear-gradient(90deg,var(--green-1), #0bb258);
+  color:white;
+}
+
+.nm-navbar .nm-links a {
+  color:white;
+  margin-left:16px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.nm-home{ padding:28px; }
+.nm-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:18px; margin-top:18px; }
+.nm-card-item{ background:white; padding:16px; border-radius:12px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+
+@media (max-width:900px){
+  .nm-container{ flex-direction:column; align-items:center }
+  .nm-logo-bottom img{ width:120px; margin-top:18px }
+}
